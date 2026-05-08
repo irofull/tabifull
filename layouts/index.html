@@ -1,0 +1,89 @@
+{{ define "main" }}
+
+{{- /* 写真ヒーロー */}}
+<section class="home-hero-image">
+  <div class="home-hero-image__overlay"></div>
+</section>
+
+{{- /* タグ・サブタイトル（写真の下） */}}
+<section class="home-hero">
+  <div class="home-hero__tags">
+    <span class="htag htag--kaigai">#海外旅行</span>
+    <span class="htag htag--kokunai">#国内旅行</span>
+    <span class="htag htag--hotel">#ホテル</span>
+    <span class="htag htag--gourmet">#グルメ</span>
+    <span class="htag htag--hint">#旅のヒント</span>
+  </div>
+  <p class="home-hero__sub">Colorful Travel Stories from around the world.</p>
+</section>
+
+{{- /* 黒バンド */}}
+<section class="home-band">
+  <span>国内外の旅をカラフルに</span>
+  <span class="home-band__sep" aria-hidden="true">·</span>
+  <span>ホテル・グルメ・旅のヒント</span>
+  <span class="home-band__sep" aria-hidden="true">·</span>
+  <span>日本語でお届け</span>
+</section>
+
+{{- /* 最新記事 */}}
+<section class="home-section">
+  <div class="home-section__inner">
+    <h2 class="home-section__title">最新記事</h2>
+    {{- $posts := where site.RegularPages "Type" "in" site.Params.mainSections }}
+    {{- $posts = where $posts "Params.hiddenInHomeList" "!=" "true" }}
+    {{- if $posts }}
+    <ol class="home-posts">
+      {{- range first 5 $posts }}
+      <li class="home-posts__item">
+        <a href="{{ .Permalink }}" class="home-posts__link">{{ .Title }}</a>
+        <time class="home-posts__date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+      </li>
+      {{- end }}
+    </ol>
+    {{- else }}
+    <p class="home-posts__empty">記事を準備中です。</p>
+    {{- end }}
+    <a href="/posts/" class="home-more">記事一覧へ →</a>
+  </div>
+</section>
+
+{{- /* カテゴリ */}}
+<section class="home-section home-section--alt">
+  <div class="home-section__inner">
+    <h2 class="home-section__title">カテゴリ</h2>
+    <div class="home-cats">
+      <a href="/tags/%E6%B5%B7%E5%A4%96%E6%97%85%E8%A1%8C/" class="home-cat home-cat--kaigai">
+        <span class="home-cat__icon">✈️</span>
+        <span class="home-cat__name">海外旅行</span>
+      </a>
+      <a href="/tags/%E5%9B%BD%E5%86%85%E6%97%85%E8%A1%8C/" class="home-cat home-cat--kokunai">
+        <span class="home-cat__icon">🗾</span>
+        <span class="home-cat__name">国内旅行</span>
+      </a>
+      <a href="/tags/%E3%83%9B%E3%83%86%E3%83%AB/" class="home-cat home-cat--hotel">
+        <span class="home-cat__icon">🏨</span>
+        <span class="home-cat__name">ホテル</span>
+      </a>
+      <a href="/tags/%E3%82%B0%E3%83%AB%E3%83%A1/" class="home-cat home-cat--gourmet">
+        <span class="home-cat__icon">🍽️</span>
+        <span class="home-cat__name">グルメ</span>
+      </a>
+      <a href="/tags/%E6%97%85%E3%81%AE%E3%83%92%E3%83%B3%E3%83%88/" class="home-cat home-cat--hint">
+        <span class="home-cat__icon">💡</span>
+        <span class="home-cat__name">旅のヒント</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+{{- /* About */}}
+<section class="home-section">
+  <div class="home-section__inner home-about">
+    <h2 class="home-section__title">About</h2>
+    <p class="home-about__text">国内外の旅の記録をカラフルにお届けします。ホテルのこと、食べ物のこと、旅を便利にするヒントまで。旅好きな人に届けたい、Colorful Travel Stories。</p>
+    <a href="/about/" class="home-more">もっと読む →</a>
+  </div>
+</section>
+
+{{ end }}
