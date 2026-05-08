@@ -1,0 +1,28 @@
+baseURL = "https://tabifull.pages.dev/"
+languageCode = "ja"
+title = "旅フル"
+theme = "PaperMod"
+copyright = "© 2026 旅フル · tabifull"
+
+[params]
+  author = "tabifull"
+  description = "Colorful Travel Stories"
+  mainSections = ["posts"]
+
+[params.label]
+  icon = "/images/logo-icon.svg"
+  iconHeight = 12
+
+[menu]
+  [[menu.main]]
+    name = "ホーム"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "記事一覧"
+    url = "/posts/"
+    weight = 2
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 3
